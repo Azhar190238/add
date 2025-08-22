@@ -24,7 +24,7 @@ export default function LandingPage() {
     const randomIndex = Math.floor(Math.random() * ads.length);
     setAd(ads[randomIndex]);
 
-    // Open modal immediately on page load
+    // Open modal on load
     setIsModalOpen(true);
   }, []);
 
@@ -40,48 +40,32 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 flex flex-col items-center justify-center p-4 relative">
-      <p className="text-4xl font-extrabold mb-6 z-10 text-gray-800">
-        🚀 Welcome to Our Landing Page!
-      </p>
+    <div className="min-h-screen bg-white flex items-center justify-center p-4 relative">
+      {/* Show content only when modal is open */}
+      {isModalOpen && (
+        <Confetti className="absolute inset-0 w-full h-full pointer-events-none" />
+      )}
 
-      {/* Main ad card */}
-      <div className="ad-container border p-4 bg-white rounded-3xl shadow-xl text-center hover:shadow-2xl transition-shadow duration-300 z-10">
-        <a href={ad.url}>
-          <Image
-            src={ad.image}
-            alt={ad.title}
-            width={400}
-            height={300}
-            className="mx-auto mb-2 rounded-xl"
-          />
-        </a>
-        <h3 className="text-2xl font-bold">{ad.title}</h3>
-        <p className="text-lg text-gray-600 mt-2">{ad.subtitle}</p>
-      </div>
-
-      {/* Background Confetti */}
-      <Confetti className="absolute inset-0 w-full h-full pointer-events-none" />
-
-      {/* Ant Design Modal */}
       <Modal
         open={isModalOpen}
         onCancel={handleClose}
         footer={null}
         closable={true}
-        centered
-        width={550}
+        width={500}
+        style={{
+          top: "auto",
+          bottom: 20,
+          right: 20,
+          position: "absolute",
+        }}
         bodyStyle={{
           padding: 0,
           position: "relative",
           overflow: "hidden",
           borderRadius: "2rem",
         }}
+        mask={false} // Remove dark overlay
       >
-        {/* Confetti inside modal */}
-       
-
-        {/* Animate modal content */}
         <motion.div
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -89,12 +73,15 @@ export default function LandingPage() {
           transition={{ duration: 0.6, ease: "easeInOut" }}
           className="p-6 text-center relative bg-gradient-to-tr from-yellow-50 via-pink-50 to-purple-50"
         >
-          {/* Modal Content */}
           <a href={ad.url}>
             <motion.div
-              className="relative w-full h-[300px] mb-4"
+              className="relative w-full h-[250px] mb-4"
               whileHover={{ scale: 1.05, rotate: [0, 5, -5, 0] }}
-              transition={{ duration: 0.6, repeat: Infinity, repeatType: "loop" }}
+              transition={{
+                duration: 0.6,
+                repeat: Infinity,
+                repeatType: "loop",
+              }}
             >
               <Image
                 src={ad.image}
@@ -105,7 +92,7 @@ export default function LandingPage() {
               />
             </motion.div>
           </a>
- <Confetti className="absolute inset-0 w-full h-full pointer-events-none" />
+          <Confetti className="absolute inset-0 w-full h-full pointer-events-none" />
           <motion.h3
             className="text-3xl font-extrabold text-center text-green-600 animate-bounce"
             initial={{ y: 30, opacity: 0 }}
